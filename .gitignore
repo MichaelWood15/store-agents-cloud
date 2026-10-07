@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.env
+data/
+config/*.toml
+!config/client.example.toml
+deploy/gcp/env.sh
+deploy/gcp/.last-image
+deploy/gcp/.web-url

@@ -1,0 +1,25 @@
+[project]
+name = "store-agents"
+version = "0.1.0"
+description = "Store operations agents (stuck orders, morning briefing, returns prep) with an approval queue, packaged for hosting per client."
+requires-python = ">=3.10"
+dependencies = [
+    "claude-agent-sdk>=0.2.140",
+    "mcp>=2.2",
+    "sqlalchemy>=2.0",
+    "psycopg[binary]>=3.1",   # Postgres driver, used when DATABASE_URL is postgresql://
+    "uvicorn>=0.30",
+    "starlette>=0.40",
+    "python-multipart>=0.0.9",
+]
+
+
+[project.scripts]
+store-agents = "store_agents.cli:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

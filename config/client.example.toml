@@ -1,0 +1,59 @@
+# One file per client. Copy to config/<client>.toml and point CLIENT_CONFIG at it.
+# Secrets never go here: API keys, the SMTP password and database passwords
+# come from environment variables (Secret Manager in the cloud). See .env.example.
+
+[client]
+name = "Demo Store"
+timezone = "America/New_York"      # used for "today" and "yesterday" in reports
+currency = "EUR"
+
+[store]
+platform = "medusa"                # "shopify" is planned but not built yet
+
+[agents]
+model = "claude-sonnet-5-5"        # AGENT_MODEL overrides this
+
+[agents.sweep]
+unpaid_hours = 24
+unfulfilled_hours = 48
+unshipped_hours = 48
+max_budget_usd = 0.50
+
+[agents.briefing]
+max_budget_usd = 0.75
+
+[agents.returns_prep]
+return_window_days = 30
+# Return reasons (as labelled in the store) that get a refund before the item comes back.
+refund_now_reasons = ["Arrived damaged", "Not as described"]
+max_budget_usd = 0.75
+
+# Hard limits, enforced in code when an agent proposes and again on approval.
+[limits]
+max_refund_per_proposal = 150.0
+max_refunds_per_day = 500.0
+proposal_ttl_hours = 72
+
+# Who may approve refunds, and up to what amount per refund. Each approver
+# gets their own emailed link, only for refunds within their ceiling.
+[[approvers]]
+email = "owner@example.com"
+name = "Store owner"
+max_refund = 500.0
+
+[[approvers]]
+email = "support@example.com"
+name = "Support lead"
+max_refund = 50.0
+
+[email]
+# "console" prints emails and keeps them in memory (local testing, nothing is sent).
+# "smtp" sends through SMTP_HOST (SendGrid, Mailgun, Amazon SES, Gmail, the client's mail server).
+transport = "console"
+from = "Store agents <agents@example.com>"
+link_ttl_hours = 24                # how long an emailed approve link works (never longer than the proposal)
+report_recipients = ["owner@example.com"]   # used when delivery.channel = "email"
+
+[delivery]
+channel = "stdout"                 # stdout, file, slack or email (email needs the [email] section)
+file_dir = "data/reports"          # used when channel = "file"

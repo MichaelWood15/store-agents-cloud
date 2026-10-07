@@ -1,0 +1,1 @@
+"""Approvals web page."""

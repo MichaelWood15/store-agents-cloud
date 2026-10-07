@@ -1,0 +1,11 @@
+# What `gcloud builds submit` uploads. Without this file it falls back to
+# .gitignore, which excludes client configs, so the image would lack them.
+.venv/
+**/__pycache__/
+*.pyc
+*.egg-info/
+.env
+data/
+tests/
+deploy/
+.git/
